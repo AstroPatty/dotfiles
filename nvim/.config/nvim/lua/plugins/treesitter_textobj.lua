@@ -1,1 +1,0 @@
--- nvim-treesitter-textobjects is loaded by vim.pack; no additional setup required

@@ -9,6 +9,12 @@ require('conform').setup {
       'ruff_format',
       'ruff_organize_imports',
     },
+    json = {
+      'fixjson',
+    },
+    hcl = {
+      'hcl',
+    },
   },
 }
 

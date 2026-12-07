@@ -1,2 +1,0 @@
--- nvim-treesitter provides :TSUpdate/:TSInstall commands.
--- Highlighting is handled by the built-in vim.treesitter.start() in init.lua.

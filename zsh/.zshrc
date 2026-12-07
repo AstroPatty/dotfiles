@@ -2,11 +2,8 @@
 export PATH=/opt/homebrew/bin:$PATH
 export EDITOR=nvim
 alias vim="nvim"
-
-# Attach to the main tmux session, or create it if it doesn't exist
-if [ -z "$TMUX" ]; then
-  tmux a -t home || tmux new-session -A -s home
-fi
+source /Users/patrick/.omzsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=244"
 
 # Setup the route to package manager
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit"
@@ -25,7 +22,7 @@ source "$ZINIT_HOME/zinit.zsh"
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
-alias cu="pnpx ccusage claude"
+alias cu="pnpx ccusage"
 
 autoload -U compinit && compinit
 
@@ -53,10 +50,13 @@ if [ -f ~/.routes ]; then
   source ~/.routes
 fi
 
+if [ -f ~/.secrets ]; then
+  source ~/.secrets
+fi
+
 # ocaml setup
 [[ ! -r ~/.opam/opam-init/init.zsh ]] || source ~/.opam/opam-init/init.zsh  > /dev/null 2> /dev/null
 
-eval "$(starship init zsh)"
 # zoxide
 eval "$(zoxide init zsh)"
 #fzf
