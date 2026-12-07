@@ -9,6 +9,54 @@ statusline.section_location = function()
   return '%2l:%-2v'
 end
 
+local icons = require 'mini.icons'
+icons.setup()
+icons.mock_nvim_web_devicons()
+icons.tweak_lsp_kind()
+
+local hipatterns = require 'mini.hipatterns'
+hipatterns.setup {
+  highlighters = {
+    fixme = { pattern = '%f[%w]()FIXME()%f[%W]', group = 'MiniHipatternsFixme' },
+    hack = { pattern = '%f[%w]()HACK()%f[%W]', group = 'MiniHipatternsHack' },
+    todo = { pattern = '%f[%w]()TODO()%f[%W]', group = 'MiniHipatternsTodo' },
+    note = { pattern = '%f[%w]()NOTE()%f[%W]', group = 'MiniHipatternsNote' },
+  },
+}
+
+local clue = require 'mini.clue'
+clue.setup {
+  triggers = {
+    { mode = { 'n', 'x' }, keys = '<Leader>' },
+    { mode = 'n', keys = '[' },
+    { mode = 'n', keys = ']' },
+    { mode = 'i', keys = '<C-x>' },
+    { mode = { 'n', 'x' }, keys = 'g' },
+    { mode = { 'n', 'x' }, keys = "'" },
+    { mode = { 'n', 'x' }, keys = '`' },
+    { mode = { 'n', 'x' }, keys = '"' },
+    { mode = { 'i', 'c' }, keys = '<C-r>' },
+    { mode = 'n', keys = '<C-w>' },
+    { mode = { 'n', 'x' }, keys = 'z' },
+  },
+  clues = {
+    { mode = 'n', keys = '<Leader>c', desc = '+Code' },
+    { mode = 'n', keys = '<Leader>d', desc = '+Document' },
+    { mode = 'n', keys = '<Leader>r', desc = '+Rename' },
+    { mode = 'n', keys = '<Leader>s', desc = '+Search' },
+    { mode = 'n', keys = '<Leader>w', desc = '+Workspace' },
+    { mode = 'n', keys = '<Leader>t', desc = '+Toggle' },
+    { mode = { 'n', 'x' }, keys = '<Leader>h', desc = '+Git Hunk' },
+    clue.gen_clues.square_brackets(),
+    clue.gen_clues.builtin_completion(),
+    clue.gen_clues.g(),
+    clue.gen_clues.marks(),
+    clue.gen_clues.registers(),
+    clue.gen_clues.windows(),
+    clue.gen_clues.z(),
+  },
+}
+
 local pick = require 'mini.pick'
 local extra = require 'mini.extra'
 pick.setup()
@@ -55,3 +103,5 @@ end, '[S]earch [/] open buffers')
 map('<leader>sn', function()
   pick_builtin.files(nil, { source = { cwd = vim.fn.stdpath 'config' } })
 end, '[S]earch [N]eovim files')
+
+require('mini.completion').setup()
