@@ -10,9 +10,6 @@ vim.api.nvim_create_autocmd('PackChanged', {
         vim.system({ 'make', 'install_jsregexp' }, { cwd = ev.data.path })
       end
     end
-    if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
-      vim.system({ 'make' }, { cwd = ev.data.path })
-    end
   end,
 })
 
@@ -29,12 +26,6 @@ vim.pack.add {
   -- Git
   'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/axkirillov/unified.nvim',
-  -- Telescope
-  'https://github.com/nvim-telescope/telescope.nvim',
-  'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
-  'https://github.com/nvim-telescope/telescope-ui-select.nvim',
-  'https://github.com/nvim-telescope/telescope-live-grep-args.nvim',
-
   -- Treesitter
   'https://github.com/nvim-treesitter/nvim-treesitter',
   -- BQN (only editors/vim is used; see plugins/bqn.lua)
@@ -58,7 +49,6 @@ require 'plugins.wkey'
 require 'plugins.init'
 require 'plugins.gitsigns'
 require 'plugins.mini'
-require 'plugins.telescope'
 require 'plugins.cmp'
 require 'plugins.lspconfig'
 require 'plugins.conform'
