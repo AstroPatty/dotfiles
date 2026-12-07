@@ -20,15 +20,11 @@ vim.pack.add {
   -- Core deps (loaded first as others depend on them)
   'https://github.com/nvim-lua/plenary.nvim',
   'https://github.com/nvim-tree/nvim-web-devicons',
-  'https://github.com/MunifTanjim/nui.nvim',
   -- UI / colorschemes
   'https://github.com/folke/tokyonight.nvim',
-  { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine' },
   -- Editor plugins
   'https://github.com/folke/which-key.nvim',
-  'https://github.com/numToStr/Comment.nvim',
   'https://github.com/folke/todo-comments.nvim',
-  'https://github.com/m4xshen/hardtime.nvim',
   'https://github.com/echasnovski/mini.nvim',
   -- Git
   'https://github.com/lewis6991/gitsigns.nvim',
@@ -41,7 +37,6 @@ vim.pack.add {
 
   -- Treesitter
   'https://github.com/nvim-treesitter/nvim-treesitter',
-  'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
   -- BQN (only editors/vim is used; see plugins/bqn.lua)
   { src = 'https://github.com/mlochbaum/BQN', name = 'BQN' },
   -- LSP
@@ -55,8 +50,6 @@ vim.pack.add {
   'https://github.com/stevearc/conform.nvim',
   -- Markdown
   'https://github.com/OXY2DEV/markview.nvim',
-  -- AI
-  'https://github.com/olimorris/codecompanion.nvim',
 }
 
 -- Run plugin configs after all plugins are loaded
@@ -69,7 +62,6 @@ require 'plugins.telescope'
 require 'plugins.cmp'
 require 'plugins.lspconfig'
 require 'plugins.conform'
-require 'plugins.hardtime'
 require 'plugins.bqn'
-require 'plugins.cc'
 require 'plugins.unified'
+require 'plugins.markview'
